@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html class="light-mode" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Missed Questions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .missed-question-item {
+            background-color: #333;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            font-size: 18px;
+            transition: background-color 0.3s ease;
+        }
+        .missed-question-item .question-text {
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .missed-question-item .details {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        .miss-count {
+            color: #f44336;
+            font-weight: bold;
+        }
+        .light-mode .missed-question-item {
+            background-color: #eee;
+            color: #333;
+        }
+        .light-mode .details {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div style="display: flex; justify-content: space-between; width: 90%; max-width: 550px; align-items: center; margin: 15px auto;">
+        <h1 style="margin: 0;">Frequently Missed Questions</h1>
+        <a href="index.html" style="text-decoration: none;">
+            <button style="background-color: #4CAF50; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">
+                Back to Quiz
+            </button>
+        </a>
+    </div>
+    
+    <h3 id="total-missed-count" style="text-align: center; color: #f44336;">Total Missed: 0</h3>
+    
+    <ul id="missed-questions-list" style="list-style: none; padding: 0; width: 90%; max-width: 550px; margin: 0 auto;">
+        </ul>
+    
+    <div style="display: flex; justify-content: center; margin-top: 20px;">
+        <button id="clear-button" style="background-color: #f44336; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-family: 'Montserrat', sans-serif;">
+            Clear All Analytics
+        </button>
+    </div>
+
+    <script src="missed_questions.js"></script>
+</body>
+</html>

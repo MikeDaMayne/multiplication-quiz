@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html class="light-mode" lang="en" id="html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <title>Arithmetic Quiz</title>
+</head>
+<body>
+	<div style="display: flex; justify-content: center; margin-top: 20px;">
+		<a href="missed_questions.html" style="text-decoration: none;">
+			<button style="background-color: #555; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-family: 'Montserrat', sans-serif;">
+				View Missed Questions
+			</button>
+		</a>
+	</div>
+    <div style="display: flex; justify-content: flex-end; align-items: center; position: absolute; right: 25px; top: 25px;">
+        <span class="visual-label" style="color: white; margin-right: 10px;">Dark Mode</span>
+        <label class="switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider round"></span>
+        </label>
+        <span class="visual-label" style="color: white; margin-left: 10px;">Light Mode</span>
+    </div>
+    <h1 id="mark" style="position: absolute; top: 20px; left: 30px;">Mark: 0 / 0</h1>
+    <h1 id="feedback"></h1>
+    <div>
+        <div class="container">
+            <h1 class="num"></h1>
+            <h1 class="x">&times;</h1>
+            <h1 class="num"></h1>
+        </div>
+        <input type="number" id="answer">
+        <div style="display: flex; justify-content: center; margin-top: 15px;">
+            <button class="operation-button" data-op="+">+</button>
+            <button class="operation-button" data-op="*">&times;</button>
+        </div>
+        <h1 style="text-align: center">Avg time taken per question: <span id="avg"></span></h1>
+        <h1 id="acc">Accuracy: -%</h1>
+        <div style="display: flex; align-items: center; margin-top: -25px; justify-content: center;">
+            <h1 style="margin-right: 10px;">Timer:</h1>
+            <div id="outer-timer">
+                <div id="inner-timer"></div>
+            </div>
+        </div>
+        <audio src="correct_audio.mp3" id="correct-audio" hidden></audio>
+        <audio src="wrong_audio.mp4" id="wrong-audio" hidden></audio>
+        <script src="index.js"></script>
+    </div>
+    <div id="made-by">
+        <h1>
+            <span style="color: #fa40ff">Made</span> 
+            <span style="color: #aa10ff">By</span> 
+            <br />
+            <span style="color: #5a00ff">Milky Girma</span>
+        </h1>
+    </div>
+</body>
+</html>

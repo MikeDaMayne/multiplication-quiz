@@ -1,0 +1,258 @@
+html {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+    font-family: 'Montserrat', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 15px; /* Slightly more top padding */
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    max-width: 550px; /* Slightly wider max width */
+    padding: 12px; /* Slightly more body padding */
+    box-sizing: border-box;
+}
+
+html.light-mode {
+    background-color: #f8f8f8;
+    color: #333;
+}
+
+html.light-mode input {
+    background-color: white;
+    color: black;
+    border: 1px solid #ccc;
+}
+
+html.light-mode .num {
+    border: 1px solid #333;
+    filter: none;
+}
+
+html.light-mode .x {
+    filter: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    background-color: #333;
+    color: #f0f0f0;
+    border: 1px solid #555;
+    border-radius: 7px; /* Slightly more rounded */
+    height: 45px; /* Slightly taller input */
+    width: 115px; /* Slightly wider input */
+    font-size: 28px; /* Slightly larger font size */
+    text-align: center;
+    margin: 12px auto; /* Slightly more margin */
+    display: block;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 92%; /* Slightly wider container */
+    margin: 12px auto; /* Slightly more margin */
+}
+
+.num {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 95px; /* Slightly wider number box */
+    height: 95px; /* Slightly taller number box */
+    border: 1px solid #f0f0f0;
+    border-radius: 10px; /* Slightly more rounded */
+    font-size: 48px; /* Slightly larger font size */
+    filter: drop-shadow(0 0 3px #f0f0f0);
+    animation: dropShadowAnim infinite 25s;
+    transition: border-color 0.3s ease, filter 0.3s ease;
+}
+
+html.light-mode .num {
+    border: 1px solid #333;
+    filter: none;
+}
+
+@keyframes dropShadowAnim {
+    0% { filter: drop-shadow(0 0 3px #00FFFF); }
+    20% { filter: drop-shadow(0 0 3px #39FF14); }
+    40% { filter: drop-shadow(0 0 3px #9B004D); }
+    60% { filter: drop-shadow(0 0 3px #6300ff); }
+    80% { filter: drop-shadow(0 0 3px #FFFF00); }
+    100% { filter: drop-shadow(0 0 3px #00ffff); }
+}
+
+@keyframes correct-anim {
+    from { background-color: #4CAF50; color: white; }
+    to { background-color: #1a1a1a; color: #f0f0f0; }
+}
+
+@keyframes wrong-anim {
+    from { background-color: #f44336; color: white; }
+    to { background-color: #1a1a1a; color: #f0f0f0; }
+}
+
+@keyframes correct-anim-light {
+    from { background-color: #4CAF50; color: white; }
+    to { background-color: #f8f8f8; color: #333; }
+}
+
+@keyframes wrong-anim-light {
+    from { background-color: #f44336; color: white; }
+    to { background-color: #f8f8f8; color: #333; }
+}
+
+#feedback {
+    text-align: center;
+    font-size: 20px; /* Slightly larger feedback text size */
+    margin-top: 12px; /* Slightly more margin */
+    transition: color 0.5s ease-in;
+    min-height: 30px; /* Slightly larger min-height */
+}
+
+.x {
+    font-size: 60px; /* Slightly larger operator size */
+    margin: 0 8px; /* Slightly more spacing */
+    filter: drop-shadow(0 0 3px #f0f0f0);
+    font-weight: bolder;
+    transition: filter 0.3s ease;
+}
+
+html.light-mode .x {
+    filter: none;
+}
+
+#outer-timer {
+    width: 80%;
+    max-width: 300px; /* Slightly wider max width */
+    height: 18px; /* Slightly taller timer */
+    border-radius: 10px; /* Slightly more rounded */
+    border: 1px solid #f0f0f0;
+    transition: border-color 0.3s ease;
+    margin-top: 12px; /* Slightly more margin */
+}
+
+.light-mode #outer-timer {
+    border-color: #333;
+}
+
+#inner-timer {
+    width: 100%;
+    height: 100%;
+    background-color: #4CAF50;
+    border-radius: inherit;
+}
+
+#mark {
+    position: fixed;
+    top: 8px; /* Slightly lower */
+    left: 8px; /* Slightly more to the right */
+    font-size: 14px; /* Slightly larger */
+    transition: color 0.3s ease;
+}
+
+#acc {
+    text-align: center;
+    font-size: 16px; /* Slightly larger */
+    margin-top: 8px; /* Slightly more margin */
+    transition: color 0.3s ease;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 45px; /* Slightly larger switch */
+    height: 25px; /* Slightly larger switch */
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+    border-radius: 25px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; /* Adjust height */
+    width: 18px; /* Adjust width */
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:checked + .slider:before {
+    -webkit-transform: translateX(20px); /* Adjust translation */
+    -ms-transform: translateX(20px);
+    transform: translateX(20px);
+}
+
+.visual-label {
+    font-size: 12px; /* Slightly larger label size */
+    margin: 0 3px; /* Slightly more margin */
+}
+
+.operation-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 7px 14px; /* Slightly larger padding */
+}
+#avg {
+    font-size: 10px;
+}
+#made-by {
+    position: absolute;
+    bottom: 75px;
+    right: 75px;
+    animation: made-by-animation2 2s 1;
+    font-size: 10px;
+}
+@keyframes made-by-animation {
+    50% { transform: translateY(-100px); }
+    100% { transform: translateY(0)}
+}
+@keyframes made-by-animation2 {
+    50% { transform: rotate(-22deg) scale(1.4)}
+    100% { transform: rotate(0deg) scale(1)}
+}
